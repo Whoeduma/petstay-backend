@@ -15,6 +15,8 @@ public interface ReservaRepository extends JpaRepository<ReservaEntity, Long> {
 
     boolean existsByPetIdAndStatus(Long idPet, StatusReserva status);
 
+    void deleteByPetId(Long idPet);
+
     @Query("""
             SELECT r FROM ReservaEntity r
             WHERE r.pet.id = :idPet
