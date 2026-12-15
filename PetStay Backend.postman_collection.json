@@ -1,0 +1,1029 @@
+{
+  "info": {
+    "_postman_id": "aca2d3ef-0280-44a6-8a8e-d5f32baf46e1",
+    "name": "PetStay Backend",
+    "description": "Execute uma única vez, em ordem, de P01 a R24, em um banco recém-criado com o database/script.sql. Os ids usados nas URLs e nos bodies (1 a 4 para pets, 1 a 6 para reservas) são os gerados nessa execução; em um banco com dados, ou repetindo requisições, os ids mudam. Antes da R22, troque a data de entrada pela data do dia. A API deve estar rodando em http://localhost:8080. Datas no formato dd/MM/aaaa.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Pets",
+      "item": [
+        {
+          "name": "P01 - Cadastrar cão porte M (Thor)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/pets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "pets"
+              ]
+            },
+            "description": "Esperado: 201. Banco recém-criado: recebe id 1.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Thor\",\n  \"especie\": \"CAO\",\n  \"porte\": \"M\",\n  \"dataNascimento\": \"10/05/2022\",\n  \"validadeVacina\": \"31/12/2027\",\n  \"nomeTutor\": \"Ana Silva\",\n  \"telefoneTutor\": \"(61) 99999-0000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "P02 - Cadastrar cão porte G (Max)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/pets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "pets"
+              ]
+            },
+            "description": "Esperado: 201. Banco recém-criado: recebe id 2.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Max\",\n  \"especie\": \"CAO\",\n  \"porte\": \"G\",\n  \"dataNascimento\": \"20/08/2021\",\n  \"validadeVacina\": \"31/12/2027\",\n  \"nomeTutor\": \"Pedro Silva\",\n  \"telefoneTutor\": \"(61) 99999-0000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "P03 - Cadastrar gato sem porte (Luna)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/pets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "pets"
+              ]
+            },
+            "description": "Esperado: 201. Gato não tem porte (porte null). Banco recém-criado: recebe id 3.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Luna\",\n  \"especie\": \"GATO\",\n  \"porte\": null,\n  \"dataNascimento\": \"15/06/2023\",\n  \"validadeVacina\": \"31/12/2027\",\n  \"nomeTutor\": \"Ana Silva\",\n  \"telefoneTutor\": \"(61) 99999-0000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "P04 - Cadastrar cão porte P (Bob)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/pets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "pets"
+              ]
+            },
+            "description": "Esperado: 201. Banco recém-criado: recebe id 4. Usado no teste de exclusão (R24).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Bob\",\n  \"especie\": \"CAO\",\n  \"porte\": \"P\",\n  \"dataNascimento\": \"01/02/2020\",\n  \"validadeVacina\": \"31/12/2027\",\n  \"nomeTutor\": \"Carla Souza\",\n  \"telefoneTutor\": \"(61) 99999-0000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "P05 - Listar pets",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/pets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "pets"
+              ]
+            },
+            "description": "Esperado: 200 e a lista com os pets cadastrados."
+          },
+          "response": []
+        },
+        {
+          "name": "P06 - Consultar pet",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/pets/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "pets",
+                "1"
+              ]
+            },
+            "description": "Esperado: 200 e os dados do pet 1 (Thor)."
+          },
+          "response": []
+        },
+        {
+          "name": "P07 - Editar pet",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/pets/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "pets",
+                "1"
+              ]
+            },
+            "description": "Esperado: 200. Altera o tutor do pet 1 (Thor).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Thor\",\n  \"especie\": \"CAO\",\n  \"porte\": \"M\",\n  \"dataNascimento\": \"10/05/2022\",\n  \"validadeVacina\": \"31/12/2027\",\n  \"nomeTutor\": \"Ana Souza\",\n  \"telefoneTutor\": \"(61) 99999-0000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "P08 - Erro: campos obrigatórios",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/pets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "pets"
+              ]
+            },
+            "description": "Esperado: 400. \"Operação inválida! Existem campos inválidos ou não preenchidos.\" e os campos em details.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"\",\n  \"especie\": \"CAO\",\n  \"porte\": \"M\",\n  \"dataNascimento\": \"10/05/2022\",\n  \"validadeVacina\": \"31/12/2027\",\n  \"nomeTutor\": \"\",\n  \"telefoneTutor\": \"(61) 99999-0000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "P09 - Erro: espécie e porte inválidos",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/pets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "pets"
+              ]
+            },
+            "description": "Esperado: 400. \"Espécie ou porte inválido. Informe CAO com porte P, M ou G, ou GATO sem porte.\"",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Mia\",\n  \"especie\": \"GATO\",\n  \"porte\": \"M\",\n  \"dataNascimento\": \"15/06/2023\",\n  \"validadeVacina\": \"31/12/2027\",\n  \"nomeTutor\": \"Ana Silva\",\n  \"telefoneTutor\": \"(61) 99999-0000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "P10 - Erro: data inexistente",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/pets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "pets"
+              ]
+            },
+            "description": "Esperado: 400. \"Operação inválida! Os dados enviados estão em formato inválido.\" (31/02 não existe).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Rex\",\n  \"especie\": \"CAO\",\n  \"porte\": \"P\",\n  \"dataNascimento\": \"31/02/2022\",\n  \"validadeVacina\": \"31/12/2027\",\n  \"nomeTutor\": \"Ana Silva\",\n  \"telefoneTutor\": \"(61) 99999-0000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "P11 - Erro: pet inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/pets/99999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "pets",
+                "99999"
+              ]
+            },
+            "description": "Esperado: 404. \"Pet não encontrado.\""
+          },
+          "response": []
+        },
+        {
+          "name": "P12 - Erro: id inválido na URL",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/pets/abc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "pets",
+                "abc"
+              ]
+            },
+            "description": "Esperado: 400. \"Operação inválida! Os dados enviados estão em formato inválido.\""
+          },
+          "response": []
+        },
+        {
+          "name": "P13 - Erro: JSON malformado (cenário ainda não executado)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/pets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "pets"
+              ]
+            },
+            "description": "CENÁRIO AINDA NÃO EXECUTADO. Falta a vírgula depois de \"especie\" e a chave final. Esperado: 400. \"Operação inválida! Os dados enviados estão em formato inválido.\" Não cria pet, então não altera os ids das requisições seguintes.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Rex\",\n  \"especie\": \"CAO\"\n  \"porte\": \"P\",\n  \"dataNascimento\": \"10/05/2022\",\n  \"validadeVacina\": \"31/12/2027\",\n  \"nomeTutor\": \"Ana Silva\",\n  \"telefoneTutor\": \"(61) 99999-0000\"\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Reservas",
+      "item": [
+        {
+          "name": "R01 - Cadastrar: cão M, 7 diárias, com banho (R$ 544,00)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/reservas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "reservas"
+              ]
+            },
+            "description": "Esperado: 201. 7 x 80 = 560, -10% = 504, + banho 40 = valorTotal 544.00. Banco recém-criado: reserva id 1.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idPet\": 1,\n  \"dataEntrada\": \"01/03/2027\",\n  \"dataSaida\": \"08/03/2027\",\n  \"incluiBanho\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R02 - Cadastrar: cão G, 7 diárias, com banho (R$ 670,00)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/reservas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "reservas"
+              ]
+            },
+            "description": "Esperado: 201. 7 x 100 = 700, -10% = 630, + banho 40 = valorTotal 670.00. Reserva id 2.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idPet\": 2,\n  \"dataEntrada\": \"01/03/2027\",\n  \"dataSaida\": \"08/03/2027\",\n  \"incluiBanho\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R03 - Cadastrar: gato, 3 diárias, sem banho (R$ 150,00)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/reservas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "reservas"
+              ]
+            },
+            "description": "Esperado: 201. 3 x 50 = valorTotal 150.00, sem desconto. Reserva id 3.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idPet\": 3,\n  \"dataEntrada\": \"01/03/2027\",\n  \"dataSaida\": \"04/03/2027\",\n  \"incluiBanho\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R04 - Cadastrar: limite de 30 diárias",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/reservas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "reservas"
+              ]
+            },
+            "description": "Esperado: 201. 30 diárias são permitidas. 30 x 100 = 3000, -10% = valorTotal 2700.00. Reserva id 4.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idPet\": 2,\n  \"dataEntrada\": \"01/04/2027\",\n  \"dataSaida\": \"01/05/2027\",\n  \"incluiBanho\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R05 - Listar reservas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/reservas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "reservas"
+              ]
+            },
+            "description": "Esperado: 200 e todas as reservas."
+          },
+          "response": []
+        },
+        {
+          "name": "R06 - Listar reservas agendadas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/reservas?status=AGENDADA",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "AGENDADA"
+                }
+              ]
+            },
+            "description": "Esperado: 200 e somente reservas AGENDADA."
+          },
+          "response": []
+        },
+        {
+          "name": "R07 - Consultar reserva",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/reservas/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "reservas",
+                "1"
+              ]
+            },
+            "description": "Esperado: 200 e os dados da reserva 1."
+          },
+          "response": []
+        },
+        {
+          "name": "R08 - Editar reserva",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/reservas/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "reservas",
+                "1"
+              ]
+            },
+            "description": "Esperado: 200. O novo período cruza o antigo da própria reserva e é aceito. 9 x 80 = 720, -10% = 648, + banho 40 = valorTotal 688.00.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idPet\": 1,\n  \"dataEntrada\": \"01/03/2027\",\n  \"dataSaida\": \"10/03/2027\",\n  \"incluiBanho\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R09 - Cadastrar: entrada no dia da saída de outra reserva",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/reservas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "reservas"
+              ]
+            },
+            "description": "Esperado: 201. A saída da reserva 1 é 10/03/2027 e a entrada desta é 10/03/2027: não há sobreposição. Reserva id 5.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idPet\": 1,\n  \"dataEntrada\": \"10/03/2027\",\n  \"dataSaida\": \"13/03/2027\",\n  \"incluiBanho\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R10 - Erro: sobreposição de reservas",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/reservas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "reservas"
+              ]
+            },
+            "description": "Esperado: 400. \"O pet Thor já possui reserva agendada entre ...\" com as datas da reserva em conflito.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idPet\": 1,\n  \"dataEntrada\": \"05/03/2027\",\n  \"dataSaida\": \"12/03/2027\",\n  \"incluiBanho\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R11 - Erro: saída igual à entrada",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/reservas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "reservas"
+              ]
+            },
+            "description": "Esperado: 400. \"A data de saída deve ser posterior à data de entrada.\"",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idPet\": 1,\n  \"dataEntrada\": \"20/03/2027\",\n  \"dataSaida\": \"20/03/2027\",\n  \"incluiBanho\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R12 - Erro: entrada anterior ao cadastro",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/reservas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "reservas"
+              ]
+            },
+            "description": "Esperado: 400. \"A entrada não pode ser anterior à data de cadastro da reserva (data de hoje).\"",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idPet\": 1,\n  \"dataEntrada\": \"01/01/2026\",\n  \"dataSaida\": \"05/01/2026\",\n  \"incluiBanho\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R13 - Erro: mais de 30 diárias",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/reservas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "reservas"
+              ]
+            },
+            "description": "Esperado: 400. \"A estadia pode ter no máximo 30 diárias (informado: 31).\"",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idPet\": 1,\n  \"dataEntrada\": \"01/05/2027\",\n  \"dataSaida\": \"01/06/2027\",\n  \"incluiBanho\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R14 - Erro: vacina vencida antes da saída",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/reservas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "reservas"
+              ]
+            },
+            "description": "Esperado: 400. \"A vacina do pet Thor vence em 31/12/2027, antes da saída em 03/01/2028.\"",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idPet\": 1,\n  \"dataEntrada\": \"28/12/2027\",\n  \"dataSaida\": \"03/01/2028\",\n  \"incluiBanho\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R15 - Erro: status inválido no filtro",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/reservas?status=XYZ",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "XYZ"
+                }
+              ]
+            },
+            "description": "Esperado: 400. \"Operação inválida! Os dados enviados estão em formato inválido.\" e, em details, \"O valor 'XYZ' não é válido para o campo 'status'.\""
+          },
+          "response": []
+        },
+        {
+          "name": "R16 - Erro: reserva inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/reservas/99999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "reservas",
+                "99999"
+              ]
+            },
+            "description": "Esperado: 404. \"Reserva não encontrada.\""
+          },
+          "response": []
+        },
+        {
+          "name": "R17 - Erro: excluir pet com reserva agendada",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/pets/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "pets",
+                "1"
+              ]
+            },
+            "description": "Esperado: 400. \"O pet Thor possui reserva agendada e não pode ser excluído.\""
+          },
+          "response": []
+        },
+        {
+          "name": "R18 - Cancelar reserva sem multa",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/reservas/3/cancelar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "reservas",
+                "3",
+                "cancelar"
+              ]
+            },
+            "description": "Esperado: 200. status CANCELADA e valorMulta 0.00 (entrada a mais de 48h)."
+          },
+          "response": []
+        },
+        {
+          "name": "R19 - Listar reservas canceladas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/reservas?status=CANCELADA",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "CANCELADA"
+                }
+              ]
+            },
+            "description": "Esperado: 200 e somente reservas CANCELADA."
+          },
+          "response": []
+        },
+        {
+          "name": "R20 - Erro: editar reserva cancelada",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/reservas/3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "reservas",
+                "3"
+              ]
+            },
+            "description": "Esperado: 400. \"Só reservas agendadas podem ser editadas.\"",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idPet\": 3,\n  \"dataEntrada\": \"01/03/2027\",\n  \"dataSaida\": \"05/03/2027\",\n  \"incluiBanho\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R21 - Erro: cancelar reserva já cancelada",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/reservas/3/cancelar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "reservas",
+                "3",
+                "cancelar"
+              ]
+            },
+            "description": "Esperado: 400. \"Só reservas agendadas podem ser canceladas.\""
+          },
+          "response": []
+        },
+        {
+          "name": "R22 - Cadastrar: entrada próxima (para multa)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/reservas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "reservas"
+              ]
+            },
+            "description": "ANTES DE ENVIAR: troque dataEntrada pela data de hoje e dataSaida por dois dias depois (dd/MM/aaaa). Esperado: 201. 2 x 60 = valorTotal 120.00. Reserva id 6.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idPet\": 4,\n  \"dataEntrada\": \"16/12/2026\",\n  \"dataSaida\": \"18/12/2026\",\n  \"incluiBanho\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R23 - Cancelar reserva com multa",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/reservas/6/cancelar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "reservas",
+                "6",
+                "cancelar"
+              ]
+            },
+            "description": "Esperado: 200. status CANCELADA e valorMulta 60.00 (uma diária do porte P), porque faltam menos de 48h para a entrada às 12h."
+          },
+          "response": []
+        },
+        {
+          "name": "R24 - Excluir pet só com reserva cancelada",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/pets/4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "pets",
+                "4"
+              ]
+            },
+            "description": "Esperado: 204, sem corpo. O pet Bob só tem reserva cancelada; a reserva e o pet são excluídos."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 package br.com.petstay.exceptions;
 
+import org.springframework.beans.TypeMismatchException;
 import org.springframework.core.NestedExceptionUtils;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -65,6 +66,22 @@ public class GlobalDefaultExceptionHandler extends ResponseEntityExceptionHandle
                 null,
                 null,
                 new ArrayList<>());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleTypeMismatch(TypeMismatchException ex, HttpHeaders headers,
+                                                        HttpStatusCode status, WebRequest request) {
+        List<String> details = new ArrayList<>();
+        details.add("O valor '" + ex.getValue() + "' não é válido para o campo '" + ex.getPropertyName() + "'.");
+
+        ErrorResponse error = new ErrorResponse(
+                null,
+                HttpStatus.BAD_REQUEST.value(),
+                "Operação inválida! Os dados enviados estão em formato inválido.",
+                null,
+                null,
+                details);
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
 }
