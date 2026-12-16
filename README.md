@@ -146,10 +146,6 @@ Importe `PetStay Backend.postman_collection.json`, na raiz do projeto. Cada requ
 
 Os ids estão fixos nas URLs e nos bodies. Para que correspondam, execute a Collection uma única vez, na ordem (P01 a R24), em um banco recém-criado pelo script. Antes da R22, troque a data de entrada pela data do dia e a de saída por dois dias depois, para testar o cancelamento com multa na R23.
 
-## Testes
-
-Todos os testes foram realizados manualmente: 43 cenários da API no Postman e 14 cenários da integração com o front-end, todos aprovados.
-
 ## Autoria
 
 Eduarda Moreira — [github.com/Whoeduma](https://github.com/Whoeduma)
