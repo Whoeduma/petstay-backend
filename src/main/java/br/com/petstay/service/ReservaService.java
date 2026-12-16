@@ -67,7 +67,7 @@ public class ReservaService {
         ReservaEntity reserva = new ReservaEntity();
         reserva.setDataCadastro(dataCadastro);
         reserva.setStatus(StatusReserva.AGENDADA);
-        reserva.setValorMulta(BigDecimal.ZERO);
+        reserva.setValorMulta(BigDecimal.ZERO.setScale(2));
         preencherDados(reserva, request, pet);
         return converterParaResponse(reservaRepository.save(reserva));
     }
@@ -176,7 +176,7 @@ public class ReservaService {
         if (LocalDateTime.now().isAfter(limiteSemMulta)) {
             return reserva.getValorDiaria();
         }
-        return BigDecimal.ZERO;
+        return BigDecimal.ZERO.setScale(2);
     }
 
     private String formatar(LocalDate data) {
