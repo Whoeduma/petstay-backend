@@ -9,6 +9,7 @@ API REST de reservas de hospedagem para cães e gatos.
 - JDK 21.
 - PostgreSQL 15 ou superior (o script usa `UNIQUE NULLS NOT DISTINCT`).
 - Postman.
+- Para usar com o front-end: Node.js e o projeto Angular do PetStay (Angular 17).
 
 ## 1. Configurar o banco de dados
 
@@ -119,6 +120,34 @@ $env:SPRING_DATASOURCE_URL = "jdbc:postgresql://localhost:5432/petstay_teste"
 ```
 
 Para voltar ao banco `petstay`, remova a variável (`Remove-Item Env:SPRING_DATASOURCE_URL`) ou abra um novo terminal.
+
+## 6. Executar com o front-end Angular
+
+O front-end do PetStay (Angular 17, PrimeNG e ngx-toastr) consome esta API pelo `HttpClient`.
+
+Repositório do front-end integrado: https://github.com/Whoeduma/petstay-frontend
+
+**CORS:** a API libera as requisições vindas do front pela classe `filter/CorsFiltro`. A origem permitida fica no `application.properties`:
+
+```properties
+cors.allowed.origin=http://localhost:4200
+```
+
+Se o front rodar em outro endereço ou porta, altere essa linha e reinicie a API.
+
+**Passo a passo:**
+
+1. Inicie a API (seção 4). Ela deve estar em `http://localhost:8080`.
+2. Clone o repositório do front-end, entre na pasta e instale as dependências (somente na primeira vez) e inicie o front:
+
+```powershell
+npm ci
+npx ng serve
+```
+
+3. Abra `http://localhost:4200` no navegador.
+
+O front chama `http://localhost:8080/api/pets` e `http://localhost:8080/api/reservas`. As regras de negócio e os cálculos (diárias, desconto, banho, multa, sobreposição e vacina) ficam somente na API. As mensagens de erro da API (`userMessage` e `details`) aparecem no Toastr. Se a API estiver parada, o front mostra "Não foi possível conectar com a API.".
 
 ## Endpoints
 
